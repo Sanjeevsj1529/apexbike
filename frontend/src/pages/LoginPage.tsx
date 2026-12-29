@@ -176,7 +176,7 @@ export function LoginPage({ onSuccess, onBack }: LoginPageProps) {
                       required
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
-                      placeholder="Aarav Mehta"
+                      placeholder="Enter your full name"
                       className="pl-10 rounded-xl border-white/10 bg-[#060B14] text-white placeholder:text-slate-500"
                     />
                   </div>
@@ -191,7 +191,7 @@ export function LoginPage({ onSuccess, onBack }: LoginPageProps) {
                         required
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
-                        placeholder="+91-98765-43210"
+                        placeholder="Enter your phone number"
                         className="pl-10 rounded-xl border-white/10 bg-[#060B14] text-white placeholder:text-slate-500"
                       />
                     </div>
@@ -204,7 +204,7 @@ export function LoginPage({ onSuccess, onBack }: LoginPageProps) {
                         required
                         value={licenseNumber}
                         onChange={(e) => setLicenseNumber(e.target.value)}
-                        placeholder="KA-01-20210045"
+                        placeholder="Enter your DL number"
                         className="pl-10 rounded-xl border-white/10 bg-[#060B14] text-white placeholder:text-slate-500 font-mono text-xs"
                       />
                     </div>
@@ -304,7 +304,7 @@ export function LoginPage({ onSuccess, onBack }: LoginPageProps) {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="rider@apexride.in"
+                  placeholder="Enter your email address"
                   className="pl-10 rounded-xl border-white/10 bg-[#060B14] text-white placeholder:text-slate-500"
                 />
               </div>
@@ -319,7 +319,7 @@ export function LoginPage({ onSuccess, onBack }: LoginPageProps) {
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="••••••••"
+                  placeholder="Enter your password"
                   className="pl-10 rounded-xl border-white/10 bg-[#060B14] text-white placeholder:text-slate-500"
                 />
               </div>
