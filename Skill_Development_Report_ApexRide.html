@@ -1,0 +1,856 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skill Development Report — ApexRide Bike Rental System</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 18mm 18mm 18mm 18mm;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", "Calibri", Arial, sans-serif;
+      color: #111827;
+      background: #e5e7eb;
+      margin: 0;
+      padding: 20px;
+      line-height: 1.55;
+      font-size: 11pt;
+    }
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto 20px auto;
+      background: #ffffff;
+      padding: 20mm 20mm 18mm 20mm;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+      position: relative;
+      page-break-after: always;
+    }
+    .page:last-child {
+      page-break-after: auto;
+    }
+    .print-bar {
+      width: 210mm;
+      margin: 0 auto 14px auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #060B14;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 10pt;
+    }
+    .print-bar button {
+      background: #22D3EE;
+      color: #060B14;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .print-bar { display: none; }
+      .page { box-shadow: none; margin: 0; width: 100%; min-height: auto; padding: 0; }
+    }
+    .brand-badge {
+      display: inline-block;
+      background: #991B1B;
+      color: #fff;
+      font-weight: 800;
+      padding: 4px 12px;
+      font-size: 13pt;
+      letter-spacing: 0.5px;
+      border-radius: 2px;
+    }
+    .brand-sub {
+      display: block;
+      font-size: 7.5pt;
+      font-style: italic;
+      color: #374151;
+      margin-top: 2px;
+    }
+    .cover-title {
+      text-align: center;
+      font-size: 18pt;
+      font-weight: 700;
+      text-decoration: underline;
+      margin: 26px 0 32px 0;
+    }
+    .meta-list {
+      font-size: 11.5pt;
+      line-height: 2.2;
+      margin-bottom: 24px;
+    }
+    .meta-list strong { font-weight: 700; }
+    .obs-box {
+      border: 1.5px solid #111827;
+      min-height: 115px;
+      padding: 10px 14px;
+      margin: 24px 0 18px 0;
+    }
+    .submitted-to {
+      text-align: center;
+      font-weight: 700;
+      margin: 12px 0 90px 0;
+    }
+    .sig-row {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 60px;
+      font-size: 11pt;
+      line-height: 2.2;
+    }
+    .toc-title {
+      text-align: center;
+      font-size: 15pt;
+      font-weight: 700;
+      margin: 18px 0 24px 0;
+    }
+    table.toc {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11pt;
+    }
+    table.toc th, table.toc td {
+      padding: 9px 10px;
+      text-align: left;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    table.toc th:first-child, table.toc td:first-child,
+    table.toc th:last-child, table.toc td:last-child {
+      text-align: center;
+      width: 90px;
+    }
+    h1.sec-title {
+      font-size: 15pt;
+      font-weight: 700;
+      color: #0f172a;
+      border-bottom: 2px solid #0891b2;
+      padding-bottom: 5px;
+      margin: 0 0 14px 0;
+    }
+    h2.sub-title {
+      font-size: 11.5pt;
+      font-weight: 700;
+      color: #1e293b;
+      margin: 16px 0 6px 0;
+    }
+    p { text-align: justify; margin: 0 0 10px 0; }
+    ul, ol { margin: 6px 0 12px 22px; padding: 0; }
+    li { margin-bottom: 5px; text-align: justify; }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 9.8pt;
+    }
+    table.data-table th, table.data-table td {
+      border: 1px solid #cbd5e1;
+      padding: 7px 9px;
+      text-align: left;
+      vertical-align: top;
+    }
+    table.data-table th {
+      background: #0f172a;
+      color: #fff;
+      font-weight: 600;
+    }
+    .pg-num {
+      position: absolute;
+      bottom: 10mm;
+      right: 18mm;
+      font-size: 9.5pt;
+      color: #475569;
+    }
+    .report-header {
+      margin-bottom: 18px;
+      text-align: right;
+    }
+    .report-header-title {
+      font-family: "Times New Roman", Georgia, serif;
+      font-size: 12pt;
+      font-weight: 700;
+      color: #7f7f7f;
+      letter-spacing: 0.2px;
+      padding-bottom: 4px;
+    }
+    .report-header-line-thin {
+      height: 1px;
+      background: #a58b8b;
+      margin-bottom: 2.5px;
+    }
+    .report-header-line-thick {
+      height: 4.5px;
+      background: #a58b8b;
+    }
+    .diagram-wrap {
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 12px;
+      background: #f8fafc;
+      text-align: center;
+      margin: 14px 0;
+    }
+    .snap-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .snap-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 10px;
+      background: #f8fafc;
+    }
+    .snap-card img {
+      width: 100%;
+      height: 125px;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+    .snap-card p {
+      font-size: 9pt;
+      margin: 6px 0 0 0;
+      text-align: center;
+      color: #334155;
+      font-weight: 600;
+    }
+    .repo-box {
+      border: 1.5px dashed #0891b2;
+      background: #ecfeff;
+      padding: 16px;
+      border-radius: 6px;
+      margin: 14px 0;
+      font-family: Consolas, monospace;
+      font-size: 10.5pt;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="print-bar">
+    <span><strong>ApexRide</strong> — DLithe Skill Development Report (A4 Print-Ready)</span>
+    <button onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <!-- COVER PAGE -->
+  <section class="page">
+    <div style="margin-bottom: 18px;">
+      <span class="brand-badge">DLithe</span>
+      <span class="brand-sub">Be Agile.. Be in Demand</span>
+    </div>
+
+    <div class="cover-title">Skill Development Report</div>
+
+    <div class="meta-list">
+      <div><strong>Student Name:</strong> Sanjeev Jorapur</div>
+      <div><strong>USN:</strong> ___________________________</div>
+      <div><strong>Job Assignment:</strong> CSE skill development project</div>
+      <div><strong>Project name:</strong> ApexRide — Full-Stack Bike Rental System</div>
+      <div><strong>Organization:</strong> DLithe Consultancy Services Pvt. Ltd.</div>
+      <div><strong>Supervisor’s Name:</strong> Ms Anushka Kalal</div>
+    </div>
+
+    <div class="obs-box">
+      <strong>Observations:</strong>
+    </div>
+
+    <div class="submitted-to">Submitted to</div>
+
+    <div class="sig-row">
+      <div>
+        Signature of Trainer<br />
+        Date:
+      </div>
+      <div>
+        Signature of Student<br />
+        Date:
+      </div>
+    </div>
+  </section>
+
+  <!-- TABLE OF CONTENTS -->
+  <section class="page">
+    <div style="margin-bottom: 10px;">
+      <span class="brand-badge">DLithe</span>
+      <span class="brand-sub">Be Agile.. Be in Demand</span>
+    </div>
+
+    <div class="toc-title">Table of Contents</div>
+
+    <table class="toc">
+      <thead>
+        <tr>
+          <th>Sl. No.</th>
+          <th>Content</th>
+          <th>Page No.</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>Introduction</td><td>1</td></tr>
+        <tr><td>2</td><td>Problem Statement</td><td>2</td></tr>
+        <tr><td>3</td><td>Objectives of the Project</td><td>3</td></tr>
+        <tr><td>4</td><td>Scope of the Project</td><td>4</td></tr>
+        <tr><td>5</td><td>Methodology</td><td>5</td></tr>
+        <tr><td>6</td><td>Flow Chart</td><td>6</td></tr>
+        <tr><td>7</td><td>Use Case Diagram</td><td>7</td></tr>
+        <tr><td>8</td><td>Tools and Technologies Used</td><td>8</td></tr>
+        <tr><td>9</td><td>Results and Snapshots</td><td>9</td></tr>
+        <tr><td>10</td><td>Applications</td><td>10</td></tr>
+        <tr><td>11</td><td>Mind Map</td><td>11</td></tr>
+        <tr><td>12</td><td>GitHub Repository Link</td><td>12</td></tr>
+        <tr><td>13</td><td>Conclusion</td><td>13</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 1. INTRODUCTION -->
+  <section class="page">
+    <div class="report-header">
+      <div class="report-header-title">ApexRide Bike Rental System</div>
+      <div class="report-header-line-thin"></div>
+      <div class="report-header-line-thick"></div>
+    </div>
+    <h1 class="sec-title">1. Introduction</h1>
+    <p>
+      Urban commuting, college travel, and weekend tourism increasingly rely on flexible, on-demand two-wheeler
+      rentals. Whether a rider needs a geared motorcycle for a highway trip, an automatic scooty (such as a Honda
+      Activa or Honda Dio) for quick city errands, or a lightweight cycle for campus commutes, digital booking
+      platforms eliminate the delays and uncertainty of traditional walk-in rental shops.
+    </p>
+    <p>
+      <strong>ApexRide</strong> is a full-stack web application developed as part of the CSE Skill Development
+      Project at <strong>DLithe Consultancy Services Pvt. Ltd.</strong> It provides a modern, interactive landing
+      page that introduces riders to the fleet and seamlessly redirects them into a complete rental management
+      system backed by a <strong>Java (Spring Boot)</strong> REST API and a <strong>MySQL 8</strong> relational
+      database.
+    </p>
+    <p>
+      The platform supports three major two-wheeler segments — <strong>Geared Motorcycles</strong> (Adventure,
+      Cruiser, Naked, Sport, Touring), <strong>Scooties</strong> (Activa 6G, Dio Sports, Access 125, Aprilia SR,
+      Ather 450X, Vespa SXL), and <strong>Cycles</strong> (Road &amp; E-Cycles) — across multiple city station hubs.
+      To ensure safety and accountability, the system captures rider identity details, driving license numbers, and
+      uploaded verification documents during registration, detects the rider’s device location via browser GPS to
+      display nearby shops, and triggers real-time owner notifications to <strong>sanjeevjorapur28@gmail.com</strong>.
+    </p>
+    <h2 class="sub-title">Key Highlights of ApexRide</h2>
+    <ul>
+      <li><strong>Full-Stack Architecture:</strong> React 19 + TypeScript + Tailwind CSS frontend integrated with Java 17 Spring Boot 3.3.5 REST APIs and MySQL 8 database.</li>
+      <li><strong>Interactive Landing Experience:</strong> Full-bleed dark-navy &amp; cyan UI with GSAP scroll animations, real photography of all 18 vehicles, and clear call-to-action routing.</li>
+      <li><strong>Location-Aware Multi-Shop System:</strong> Uses browser Geolocation API (with OpenStreetMap reverse-geocoding) to suggest local shops and station hubs dynamically.</li>
+      <li><strong>Document Verification &amp; Owner Alerts:</strong> Requires Driving License and Govt ID uploads during registration and notifies the fleet owner on every registration and rental.</li>
+    </ul>
+    <span class="pg-num">1</span>
+  </section>
+
+  <!-- 2. PROBLEM STATEMENT -->
+  <section class="page">
+    <div class="report-header">
+      <div class="report-header-title">ApexRide Bike Rental System</div>
+      <div class="report-header-line-thin"></div>
+      <div class="report-header-line-thick"></div>
+    </div>
+    <h1 class="sec-title">2. Problem Statement</h1>
+    <p>
+      Conventional bike rental shops in Indian cities typically operate through manual phone calls, paper registers,
+      or unorganized messaging apps. This leads to several operational and customer-experience challenges:
+    </p>
+    <ul>
+      <li><strong>Lack of Real-Time Availability:</strong> Customers do not know which motorcycles, scooties, or cycles are currently available at a nearby shop until they visit in person.</li>
+      <li><strong>Opaque Pricing:</strong> Hourly versus daily rental rates, helmet inclusions, and optional damage-waiver fees are often communicated inconsistently.</li>
+      <li><strong>Weak Document Tracking:</strong> Collecting and storing Driving License and Government ID proofs manually increases the risk of misplaced documents and verification delays.</li>
+      <li><strong>No Centralized Multi-Hub Management:</strong> Fleet owners operating across multiple locations struggle to track active rides, returns, maintenance queues, and total revenue in one place.</li>
+      <li><strong>Delayed Owner Notifications:</strong> Owners do not receive instant alerts when a new rider registers with documents or confirms a vehicle booking.</li>
+      <li><strong>Poor Digital Presentation:</strong> Many small rental portals suffer from outdated interfaces that fail to showcase actual vehicle photos and specifications clearly.</li>
+    </ul>
+    <p>
+      Therefore, there is a clear need for a centralized, responsive, database-driven rental system that combines an
+      engaging visual frontend with structured backend workflows for inventory management, GPS-based shop discovery,
+      document verification, transactional booking, and instant owner notifications.
+    </p>
+    <span class="pg-num">2</span>
+  </section>
+
+  <!-- 3. OBJECTIVES -->
+  <section class="page">
+    <div class="report-header">
+      <div class="report-header-title">ApexRide Bike Rental System</div>
+      <div class="report-header-line-thin"></div>
+      <div class="report-header-line-thick"></div>
+    </div>
+    <h1 class="sec-title">3. Objectives of the Project</h1>
+    <p>The primary objectives of the <strong>ApexRide — Full-Stack Bike Rental System</strong> are:</p>
+    <ol>
+      <li><strong>Build a Normalized Relational Database (MySQL):</strong> Design tables for <code>stations</code>, <code>users</code>, <code>bikes</code>, <code>rentals</code>, and <code>owner_notifications</code> with proper foreign-key constraints and seed data.</li>
+      <li><strong>Develop a Robust Java Spring Boot Backend:</strong> Expose clean RESTful endpoints for vehicle catalog filtering, authentication/registration, transactional bookings, returns, cancellations, analytics, and notifications.</li>
+      <li><strong>Design an Interactive, High-Contrast Frontend:</strong> Build a responsive React + TypeScript + Tailwind CSS interface featuring a full-bleed hero landing page that transitions smoothly into the rental dashboard.</li>
+      <li><strong>Support Diverse Two-Wheeler Categories:</strong> Offer geared motorcycles (Sport, Cruiser, Naked, Adventure, Touring), automatic/electric scooties (Activa, Dio, Access, Ather, Aprilia, Vespa), and cycles with real matching photography.</li>
+      <li><strong>Integrate Device Location (GPS) Discovery:</strong> Request browser geolocation permission upon login/registration to reverse-geocode the user’s city and display local rental shops automatically.</li>
+      <li><strong>Implement Document Upload &amp; Owner Notifications:</strong> Require Driving License and Govt ID uploads during registration and send alerts (including document references and booking details) to the owner’s email (<code>sanjeevjorapur28@gmail.com</code>).</li>
+      <li><strong>Enable Fleet Admin &amp; Analytics:</strong> Provide an admin panel displaying total revenue, active rides, utilization percentage, maintenance status toggles, and new vehicle creation.</li>
+    </ol>
+    <span class="pg-num">3</span>
+  </section>
+
+  <!-- 4. SCOPE -->
+  <section class="page">
+    <div class="report-header">
+      <div class="report-header-title">ApexRide Bike Rental System</div>
+      <div class="report-header-line-thin"></div>
+      <div class="report-header-line-thick"></div>
+    </div>
+    <h1 class="sec-title">4. Scope of the Project</h1>
+    <h2 class="sub-title">In-Scope Features</h2>
+    <ul>
+      <li><strong>Landing Page (<code>/</code>):</strong> Full-bleed hero with motorcycle photography, navigation bar, numbered fleet preview cards, 3-step booking guide, and multi-city station hub overview.</li>
+      <li><strong>Authentication &amp; Onboarding (<code>#/login</code>):</strong> Sign In and Register tabs, browser GPS device location request with manual fallback, Driving License number entry, and PDF/image document upload inputs.</li>
+      <li><strong>Fleet Catalog (<code>#/app</code> → Fleet):</strong> Multi-criteria search and filtering by category (<code>ALL</code>, <code>ADVENTURE</code>, <code>CRUISER</code>, <code>NAKED</code>, <code>SPORT</code>, <code>TOURING</code>, <code>SCOOTY</code>, <code>CYCLE</code>), pickup shop, and availability status.</li>
+      <li><strong>Booking &amp; Ride Lifecycle:</strong> Hourly or daily rate calculation in INR (₹), optional zero-deductible cover (+₹299), instant unique booking code generation (<code>AR-XXXX</code>), active ride tracking, drop-off station return, and cancellation.</li>
+      <li><strong>My Rides (Zero Dummy Data):</strong> Clean empty state until the user creates actual bookings; displays active and completed rental records.</li>
+      <li><strong>Admin Dashboard &amp; Owner Alerts:</strong> Real-time KPI cards (Revenue, Active Rides, Utilization %, Maintenance Count), inventory table to toggle Available/Service status, Add Vehicle modal, and Owner Notifications log.</li>
+      <li><strong>Resilient Dual Mode:</strong> Connects directly to <code>http://localhost:8080/api</code> (Java + MySQL Live) and provides an automatic Demo Sync Mode if the local backend is offline.</li>
+    </ul>
+    <h2 class="sub-title">Out-of-Scope / Future Enhancements</h2>
+    <ul>
+      <li>Live payment gateway integration (Razorpay / UPI) — currently modeled as pay-at-station.</li>
+      <li>Cloud object storage (AWS S3 / Firebase Storage) for binary document attachments beyond file metadata.</li>
+      <li>JWT / Spring Security role-based encryption and refresh tokens for production deployment.</li>
+      <li>Live IoT GPS hardware telemetry on rented vehicles.</li>
+    </ul>
+    <span class="pg-num">4</span>
+  </section>
+
+  <!-- 5. METHODOLOGY -->
+  <section class="page">
+    <div class="report-header">
+      <div class="report-header-title">ApexRide Bike Rental System</div>
+      <div class="report-header-line-thin"></div>
+      <div class="report-header-line-thick"></div>
+    </div>
+    <h1 class="sec-title">5. Methodology</h1>
+    <p>
+      The project was executed using an <strong>Iterative Agile Development Methodology</strong>, combining structured
+      planning phases with rapid UI/UX refinement cycles:
+    </p>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width:18%;">Phase</th>
+          <th style="width:32%;">Key Activities</th>
+          <th>Deliverables</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. Requirement Analysis &amp; Planning</strong></td>
+          <td>Defined functional requirements, vehicle categories, rental pricing rules, and database relationships using structured planning docs.</td>
+          <td><code>PROJECT.md</code>, <code>REQUIREMENTS.md</code>, <code>ROADMAP.md</code>, <code>UI-SPEC.md</code></td>
+        </tr>
+        <tr>
+          <td><strong>2. Database &amp; Backend Development</strong></td>
+          <td>Modeled MySQL schema with foreign keys, implemented JPA entities, repositories, transactional <code>RentalService</code>, and SMTP-ready <code>NotificationService</code>.</td>
+          <td>Spring Boot REST API (<code>/api/bikes</code>, <code>/api/stations</code>, <code>/api/rentals</code>, <code>/api/auth</code>, <code>/api/analytics</code>, <code>/api/notifications</code>)</td>
+        </tr>
+        <tr>
+          <td><strong>3. UI/UX Design &amp; Asset Sourcing</strong></td>
+          <td>Applied dark-navy (<code>#060B14</code>) &amp; electric-cyan (<code>#22D3EE</code>) design system and sourced 18 real vehicle photos into <code>public/images/fleet/</code>.</td>
+          <td>Responsive Tailwind CSS theme, real photography for every motorcycle, scooty &amp; cycle</td>
+        </tr>
+        <tr>
+          <td><strong>4. Frontend Engineering</strong></td>
+          <td>Built modular React + TypeScript components, GSAP animations, Geolocation API integration, document upload UI, and non-blocking email alert integration.</td>
+          <td><code>LandingPage.tsx</code>, <code>LoginPage.tsx</code>, <code>RentalSystemPage.tsx</code>, <code>api.ts</code></td>
+        </tr>
+        <tr>
+          <td><strong>5. Testing &amp; Build Verification</strong></td>
+          <td>Verified TypeScript compilation and Vite production bundling (<code>tsc -b &amp;&amp; vite build</code>), tested booking/return/cancel flows and GPS fallback behavior.</td>
+          <td>Zero-error production build in <code>frontend/dist/</code></td>
+        </tr>
+      </tbody>
+    </table>
+    <span class="pg-num">5</span>
+  </section>
+
+  <!-- 6. FLOW CHART -->
+  <section class="page">
+    <div class="report-header">
+      <div class="report-header-title">ApexRide Bike Rental System</div>
+      <div class="report-header-line-thin"></div>
+      <div class="report-header-line-thick"></div>
+    </div>
+    <h1 class="sec-title">6. Flow Chart</h1>
+    <p>The diagram below illustrates the end-to-end user journey from visiting the landing page through GPS detection, registration with document verification, booking, owner notification, and vehicle return:</p>
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 680 560" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+        <defs>
+          <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L9,3 z" fill="#0f172a" />
+          </marker>
+        </defs>
+        <rect x="240" y="14" width="200" height="40" rx="20" fill="#0f172a" />
+        <text x="340" y="39" text-anchor="middle" fill="#22d3ee" font-size="13" font-weight="700">START (Landing Page)</text>
+
+        <line x1="340" y1="54" x2="340" y2="82" stroke="#0f172a" stroke-width="2" marker-end="url(#arr)" />
+        <rect x="195" y="84" width="290" height="42" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5" />
+        <text x="340" y="110" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="600">Browse Featured Fleet &amp; Click "Rent Now"</text>
+
+        <line x1="340" y1="126" x2="340" y2="154" stroke="#0f172a" stroke-width="2" marker-end="url(#arr)" />
+        <polygon points="340,156 445,196 340,236 235,196" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" />
+        <text x="340" y="193" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="700">User Logged In?</text>
+        <text x="340" y="208" text-anchor="middle" fill="#78350f" font-size="10">(Session Check)</text>
+
+        <!-- NO branch -->
+        <line x1="235" y1="196" x2="130" y2="196" stroke="#0f172a" stroke-width="2" />
+        <line x1="130" y1="196" x2="130" y2="256" stroke="#0f172a" stroke-width="2" marker-end="url(#arr)" />
+        <text x="180" y="188" text-anchor="middle" fill="#b91c1c" font-size="10.5" font-weight="700">NO</text>
+        <rect x="20" y="258" width="220" height="62" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5" />
+        <text x="130" y="280" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="700">Login / Register Page</text>
+        <text x="130" y="296" text-anchor="middle" fill="#334155" font-size="10">Request GPS Location + Upload</text>
+        <text x="130" y="310" text-anchor="middle" fill="#334155" font-size="10">License &amp; Govt ID Docs</text>
+
+        <line x1="130" y1="320" x2="130" y2="352" stroke="#0f172a" stroke-width="2" />
+        <line x1="130" y1="352" x2="340" y2="352" stroke="#0f172a" stroke-width="2" />
+
+        <!-- YES branch -->
+        <line x1="340" y1="236" x2="340" y2="288" stroke="#0f172a" stroke-width="2" marker-end="url(#arr)" />
+        <text x="358" y="262" fill="#15803d" font-size="10.5" font-weight="700">YES</text>
+        <rect x="260" y="290" width="260" height="44" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" />
+        <text x="390" y="310" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="600">Load Local Shops &amp; Fleet Catalog</text>
+        <text x="390" y="324" text-anchor="middle" fill="#334155" font-size="10">(Motorcycles • Scooties • Cycles)</text>
+
+        <line x1="340" y1="334" x2="340" y2="372" stroke="#0f172a" stroke-width="2" marker-end="url(#arr)" />
+        <rect x="195" y="374" width="290" height="46" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5" />
+        <text x="340" y="394" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700">Select Vehicle, Plan &amp; Confirm Booking</text>
+        <text x="340" y="410" text-anchor="middle" fill="#334155" font-size="10">Generate AR-XXXX Code • Update Status = RENTED</text>
+
+        <line x1="485" y1="397" x2="535" y2="397" stroke="#0f172a" stroke-width="2" marker-end="url(#arr)" />
+        <rect x="537" y="368" width="128" height="58" rx="6" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.5" />
+        <text x="601" y="390" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="700">Notify Owner</text>
+        <text x="601" y="404" text-anchor="middle" fill="#4c1d95" font-size="9.5">Email + DB Alert</text>
+        <text x="601" y="417" text-anchor="middle" fill="#4c1d95" font-size="9">with Rider Docs</text>
+
+        <line x1="340" y1="420" x2="340" y2="450" stroke="#0f172a" stroke-width="2" marker-end="url(#arr)" />
+        <rect x="200" y="452" width="280" height="42" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5" />
+        <text x="340" y="477" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="600">Track in "My Rides" → Return / Cancel</text>
+
+        <line x1="340" y1="494" x2="340" y2="516" stroke="#0f172a" stroke-width="2" marker-end="url(#arr)" />
+        <rect x="260" y="518" width="160" height="32" rx="16" fill="#0f172a" />
+        <text x="340" y="538" text-anchor="middle" fill="#22d3ee" font-size="12" font-weight="700">END</text>
+      </svg>
+    </div>
+    <span class="pg-num">6</span>
+  </section>
+
+  <!-- 7. USE CASE DIAGRAM -->
+  <section class="page">
+    <div class="report-header">
+      <div class="report-header-title">ApexRide Bike Rental System</div>
+      <div class="report-header-line-thin"></div>
+      <div class="report-header-line-thick"></div>
+    </div>
+    <h1 class="sec-title">7. Use Case Diagram</h1>
+    <p>The Use Case Diagram depicts the interactions between the two primary actors — <strong>Rider (Customer)</strong> and <strong>Fleet Owner / Admin</strong> — and the <strong>ApexRide Bike Rental System</strong>:</p>
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 680 460" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+        <!-- System Boundary -->
+        <rect x="155" y="18" width="370" height="424" rx="10" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+        <text x="340" y="42" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="800">ApexRide Bike Rental System</text>
+
+        <!-- Rider Actor -->
+        <circle cx="70" cy="180" r="16" fill="#e0f2fe" stroke="#0f172a" stroke-width="2" />
+        <line x1="70" y1="196" x2="70" y2="246" stroke="#0f172a" stroke-width="2" />
+        <line x1="46" y1="214" x2="94" y2="214" stroke="#0f172a" stroke-width="2" />
+        <line x1="70" y1="246" x2="50" y2="280" stroke="#0f172a" stroke-width="2" />
+        <line x1="70" y1="246" x2="90" y2="280" stroke="#0f172a" stroke-width="2" />
+        <text x="70" y="302" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700">Rider /</text>
+        <text x="70" y="317" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700">Customer</text>
+
+        <!-- Admin Actor -->
+        <circle cx="610" cy="210" r="16" fill="#fee2e2" stroke="#0f172a" stroke-width="2" />
+        <line x1="610" y1="226" x2="610" y2="276" stroke="#0f172a" stroke-width="2" />
+        <line x1="586" y1="244" x2="634" y2="244" stroke="#0f172a" stroke-width="2" />
+        <line x1="610" y1="276" x2="590" y2="310" stroke="#0f172a" stroke-width="2" />
+        <line x1="610" y1="276" x2="630" y2="310" stroke="#0f172a" stroke-width="2" />
+        <text x="610" y="332" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700">Fleet Owner /</text>
+        <text x="610" y="347" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700">Admin</text>
+
+        <!-- Use Cases -->
+        <g fill="#f0f9ff" stroke="#0284c7" stroke-width="1.5">
+          <ellipse cx="340" cy="80" rx="132" ry="21" />
+          <ellipse cx="340" cy="134" rx="132" ry="21" />
+          <ellipse cx="340" cy="188" rx="132" ry="21" />
+          <ellipse cx="340" cy="242" rx="132" ry="21" />
+          <ellipse cx="340" cy="296" rx="132" ry="21" />
+          <ellipse cx="340" cy="350" rx="132" ry="21" />
+          <ellipse cx="340" cy="404" rx="132" ry="21" />
+        </g>
+
+        <g text-anchor="middle" fill="#0f172a" font-size="11" font-weight="600">
+          <text x="340" y="84">Register &amp; Upload License / ID</text>
+          <text x="340" y="138">Allow GPS &amp; View Nearby Shops</text>
+          <text x="340" y="192">Filter Bikes, Scooties &amp; Cycles</text>
+          <text x="340" y="246">Book Vehicle &amp; Get Code (AR-XXXX)</text>
+          <text x="340" y="300">Return / Cancel Active Ride</text>
+          <text x="340" y="354">Receive Rider Docs &amp; Alerts</text>
+          <text x="340" y="408">Manage Fleet, Service &amp; Analytics</text>
+        </g>
+
+        <!-- Lines from Rider -->
+        <line x1="94" y1="210" x2="208" y2="80" stroke="#475569" stroke-width="1.3" />
+        <line x1="94" y1="214" x2="208" y2="134" stroke="#475569" stroke-width="1.3" />
+        <line x1="94" y1="220" x2="208" y2="188" stroke="#475569" stroke-width="1.3" />
+        <line x1="94" y1="228" x2="208" y2="242" stroke="#475569" stroke-width="1.3" />
+        <line x1="94" y1="236" x2="208" y2="296" stroke="#475569" stroke-width="1.3" />
+
+        <!-- Lines from Admin -->
+        <line x1="586" y1="244" x2="472" y2="350" stroke="#475569" stroke-width="1.3" />
+        <line x1="586" y1="252" x2="472" y2="404" stroke="#475569" stroke-width="1.3" />
+        <line x1="586" y1="236" x2="472" y2="188" stroke="#475569" stroke-width="1.3" />
+      </svg>
+    </div>
+    <span class="pg-num">7</span>
+  </section>
+
+  <!-- 8. TOOLS & TECHNOLOGIES -->
+  <section class="page">
+    <div class="report-header">
+      <div class="report-header-title">ApexRide Bike Rental System</div>
+      <div class="report-header-line-thin"></div>
+      <div class="report-header-line-thick"></div>
+    </div>
+    <h1 class="sec-title">8. Tools and Technologies Used</h1>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width:24%;">Category</th>
+          <th style="width:30%;">Technology / Tool</th>
+          <th>Purpose in Project</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Backend Language</strong></td><td>Java 17</td><td>Core backend business logic, controllers, DTOs, and services.</td></tr>
+        <tr><td><strong>Backend Framework</strong></td><td>Spring Boot 3.3.5</td><td>REST APIs, Spring Data JPA, Hibernate ORM, validation, and CORS.</td></tr>
+        <tr><td><strong>Database</strong></td><td>MySQL 8.x</td><td>Persistent storage for stations, users, bikes, rentals, and owner notifications.</td></tr>
+        <tr><td><strong>Email Notifications</strong></td><td>Spring Mail (SMTP) &amp; FormSubmit</td><td>Sends instant registration &amp; booking alerts with rider docs to owner Gmail.</td></tr>
+        <tr><td><strong>Build Tool (Backend)</strong></td><td>Apache Maven</td><td>Dependency management and backend packaging (<code>pom.xml</code>).</td></tr>
+        <tr><td><strong>Frontend Framework</strong></td><td>React 19 + TypeScript</td><td>Component-based SPA architecture with strict static typing.</td></tr>
+        <tr><td><strong>Frontend Build Tool</strong></td><td>Vite 6.4.6</td><td>Fast dev server, HMR, API proxy (<code>/api → :8080</code>), and production build.</td></tr>
+        <tr><td><strong>Styling &amp; Icons</strong></td><td>Tailwind CSS v4 + Lucide React</td><td>Responsive dark-navy &amp; cyan UI design system and crisp SVG iconography.</td></tr>
+        <tr><td><strong>Animations</strong></td><td>GSAP + ScrollTrigger</td><td>Smooth hero reveals and scroll-triggered section transitions.</td></tr>
+        <tr><td><strong>Location Services</strong></td><td>Browser Geolocation API + Nominatim</td><td>Detects user GPS coordinates and reverse-geocodes city/town for local shops.</td></tr>
+        <tr><td><strong>Version Control</strong></td><td>Git &amp; GitHub</td><td>Source code management, tracking, and collaboration.</td></tr>
+      </tbody>
+    </table>
+    <span class="pg-num">8</span>
+  </section>
+
+  <!-- 9. RESULTS & SNAPSHOTS -->
+  <section class="page">
+    <div class="report-header">
+      <div class="report-header-title">ApexRide Bike Rental System</div>
+      <div class="report-header-line-thin"></div>
+      <div class="report-header-line-thick"></div>
+    </div>
+    <h1 class="sec-title">9. Results and Snapshots</h1>
+    <p>
+      The ApexRide application compiles cleanly with zero TypeScript or bundler errors (<code>tsc -b &amp;&amp; vite build</code>
+      producing <code>dist/</code> in ~3.6 seconds) and delivers a seamless user flow across all screens.
+    </p>
+    <p>
+      Below are representative vehicle media snapshots from the integrated 18-vehicle fleet catalog (Motorcycles,
+      Scooties, and Cycles). <em>Additional full-page UI screenshots can be pasted here from <code>http://localhost:5173/</code> before final printing.</em>
+    </p>
+    <div class="snap-grid">
+      <div class="snap-card">
+        <img src="frontend/public/images/fleet/himalayan-450.jpg" alt="Royal Enfield Himalayan 450" />
+        <p>Adventure — Royal Enfield Himalayan 450 (₹1,499/day)</p>
+      </div>
+      <div class="snap-card">
+        <img src="frontend/public/images/fleet/ducati-panigale-v4.jpg" alt="Ducati Panigale V4 S" />
+        <p>Sport — Ducati Panigale V4 S (₹4,999/day)</p>
+      </div>
+      <div class="snap-card">
+        <img src="frontend/public/images/fleet/honda-activa.jpg" alt="Honda Activa 6G" />
+        <p>Scooty — Honda Activa 6G (₹499/day)</p>
+      </div>
+      <div class="snap-card">
+        <img src="frontend/public/images/fleet/trek-domane.jpg" alt="Trek Domane AL 2" />
+        <p>Cycle — Trek Domane AL 2 (₹349/day)</p>
+      </div>
+    </div>
+    <h2 class="sub-title">Verified Functional Outcomes</h2>
+    <ul>
+      <li>All 18 vehicles display unique real photos mapped in both <code>api.ts</code> and MySQL <code>data.sql</code>.</li>
+      <li>Login/Register requests device GPS permission and loads matching local rental shops automatically.</li>
+      <li>Registration collects Driving License &amp; Govt ID document uploads; booking generates an instant <code>AR-XXXX</code> code and notifies the owner without blocking the UI.</li>
+      <li>My Rides starts empty with zero dummy data and updates dynamically on booking, return, and cancel actions.</li>
+    </ul>
+    <span class="pg-num">9</span>
+  </section>
+
+  <!-- 10. APPLICATIONS -->
+  <section class="page">
+    <div class="report-header">
+      <div class="report-header-title">ApexRide Bike Rental System</div>
+      <div class="report-header-line-thin"></div>
+      <div class="report-header-line-thick"></div>
+    </div>
+    <h1 class="sec-title">10. Applications</h1>
+    <p>ApexRide can be deployed and adapted across a wide range of real-world mobility scenarios:</p>
+    <ul>
+      <li><strong>City Commuter Rentals:</strong> Daily scooty and cycle rentals (Activa, Dio, Access, Ather, Hero Lectro) for office-goers, students, and short urban errands.</li>
+      <li><strong>Tourist &amp; Coastal Hubs:</strong> Multi-shop deployment in destinations such as Goa, Bengaluru, Jaipur, and coastal highways for travelers renting adventure and cruiser motorcycles.</li>
+      <li><strong>Weekend Touring &amp; Enthusiast Clubs:</strong> On-demand access to high-displacement geared motorcycles (Ducati, Kawasaki, BMW GS, Triumph Tiger, Continental GT 650) without ownership costs.</li>
+      <li><strong>University Campus Mobility:</strong> Eco-friendly road cycles and electric bicycles managed across campus docking stations.</li>
+      <li><strong>Multi-Branch Rental Businesses:</strong> Centralized admin console allowing franchise owners to track revenue, utilization, service bays, and rider document verification across multiple cities.</li>
+    </ul>
+    <span class="pg-num">10</span>
+  </section>
+
+  <!-- 11. MIND MAP -->
+  <section class="page">
+    <div class="report-header">
+      <div class="report-header-title">ApexRide Bike Rental System</div>
+      <div class="report-header-line-thin"></div>
+      <div class="report-header-line-thick"></div>
+    </div>
+    <h1 class="sec-title">11. Mind Map</h1>
+    <p>A visual overview connecting the core modules and capabilities of the ApexRide Bike Rental System:</p>
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 680 420" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+        <!-- Connectors -->
+        <line x1="340" y1="210" x2="120" y2="85" stroke="#0891b2" stroke-width="2.5" />
+        <line x1="340" y1="210" x2="560" y2="85" stroke="#0891b2" stroke-width="2.5" />
+        <line x1="340" y1="210" x2="115" y2="210" stroke="#0284c7" stroke-width="2.5" />
+        <line x1="340" y1="210" x2="565" y2="210" stroke="#0284c7" stroke-width="2.5" />
+        <line x1="340" y1="210" x2="130" y2="340" stroke="#7c3aed" stroke-width="2.5" />
+        <line x1="340" y1="210" x2="550" y2="340" stroke="#7c3aed" stroke-width="2.5" />
+
+        <!-- Center Node -->
+        <rect x="245" y="176" width="190" height="68" rx="34" fill="#060B14" stroke="#22D3EE" stroke-width="3" />
+        <text x="340" y="206" text-anchor="middle" fill="#22D3EE" font-size="14" font-weight="800">APEXRIDE</text>
+        <text x="340" y="224" text-anchor="middle" fill="#ffffff" font-size="10.5">Bike Rental System</text>
+
+        <!-- Branch 1 -->
+        <rect x="22" y="42" width="196" height="82" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5" />
+        <text x="120" y="64" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="700">Frontend UI</text>
+        <text x="120" y="82" text-anchor="middle" fill="#334155" font-size="9.5">React 19 + TypeScript</text>
+        <text x="120" y="96" text-anchor="middle" fill="#334155" font-size="9.5">Tailwind CSS + GSAP</text>
+        <text x="120" y="110" text-anchor="middle" fill="#334155" font-size="9.5">Full-Bleed Moto Hero</text>
+
+        <!-- Branch 2 -->
+        <rect x="462" y="42" width="196" height="82" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" />
+        <text x="560" y="64" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="700">Backend &amp; DB</text>
+        <text x="560" y="82" text-anchor="middle" fill="#334155" font-size="9.5">Java 17 Spring Boot 3</text>
+        <text x="560" y="96" text-anchor="middle" fill="#334155" font-size="9.5">MySQL 8 (5 Tables)</text>
+        <text x="560" y="110" text-anchor="middle" fill="#334155" font-size="9.5">REST API + JPA/Hibernate</text>
+
+        <!-- Branch 3 -->
+        <rect x="18" y="170" width="182" height="80" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" />
+        <text x="109" y="192" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="700">Fleet (18 Vehicles)</text>
+        <text x="109" y="210" text-anchor="middle" fill="#334155" font-size="9.5">Geared Motorcycles</text>
+        <text x="109" y="224" text-anchor="middle" fill="#334155" font-size="9.5">Scooties (Activa, Dio, Ather)</text>
+        <text x="109" y="238" text-anchor="middle" fill="#334155" font-size="9.5">Road &amp; E-Cycles</text>
+
+        <!-- Branch 4 -->
+        <rect x="480" y="170" width="182" height="80" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5" />
+        <text x="571" y="192" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="700">Auth &amp; Location</text>
+        <text x="571" y="210" text-anchor="middle" fill="#334155" font-size="9.5">Login / Register Portal</text>
+        <text x="571" y="224" text-anchor="middle" fill="#334155" font-size="9.5">Device GPS Detection</text>
+        <text x="571" y="238" text-anchor="middle" fill="#334155" font-size="9.5">License &amp; ID Uploads</text>
+
+        <!-- Branch 5 -->
+        <rect x="30" y="298" width="196" height="82" rx="10" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.5" />
+        <text x="128" y="320" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="700">Booking Lifecycle</text>
+        <text x="128" y="338" text-anchor="middle" fill="#334155" font-size="9.5">Hourly / Daily INR Plans</text>
+        <text x="128" y="352" text-anchor="middle" fill="#334155" font-size="9.5">Unique AR-XXXX Code</text>
+        <text x="128" y="366" text-anchor="middle" fill="#334155" font-size="9.5">Return / Cancel in My Rides</text>
+
+        <!-- Branch 6 -->
+        <rect x="454" y="298" width="196" height="82" rx="10" fill="#ecfeff" stroke="#0891b2" stroke-width="1.5" />
+        <text x="552" y="320" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="700">Admin &amp; Alerts</text>
+        <text x="552" y="338" text-anchor="middle" fill="#334155" font-size="9.5">Revenue &amp; Utilization KPIs</text>
+        <text x="552" y="352" text-anchor="middle" fill="#334155" font-size="9.5">Maintenance Controls</text>
+        <text x="552" y="366" text-anchor="middle" fill="#334155" font-size="9.5">Owner Email Alerts</text>
+      </svg>
+    </div>
+    <span class="pg-num">11</span>
+  </section>
+
+  <!-- 12. GITHUB LINK -->
+  <section class="page">
+    <div class="report-header">
+      <div class="report-header-title">ApexRide Bike Rental System</div>
+      <div class="report-header-line-thin"></div>
+      <div class="report-header-line-thick"></div>
+    </div>
+    <h1 class="sec-title">12. GitHub Repository Link</h1>
+    <p>
+      The complete source code for the <strong>ApexRide — Full-Stack Bike Rental System</strong> (including the Java
+      Spring Boot backend, MySQL schema &amp; seed scripts, React + TypeScript frontend, and real fleet media assets)
+      can be linked below:
+    </p>
+    <div class="repo-box">
+      <strong>Repository URL:</strong> https://github.com/&lt;your-username&gt;/apexride-bike-rental-system<br />
+      <strong>Owner Contact:</strong> sanjeevjorapur28@gmail.com
+    </div>
+    <h2 class="sub-title">Repository Structure</h2>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width:34%;">Path</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>backend/src/main/java/com/velodrift/</code></td><td>Spring Boot controllers, entities, DTOs, repositories, and services.</td></tr>
+        <tr><td><code>backend/src/main/resources/schema.sql</code></td><td>Normalized MySQL 8 schema for stations, users, bikes, rentals, and notifications.</td></tr>
+        <tr><td><code>backend/src/main/resources/data.sql</code></td><td>Idempotent seed data for 9 shops, owner admin, and 18 vehicles.</td></tr>
+        <tr><td><code>frontend/src/pages/</code></td><td><code>LandingPage.tsx</code>, <code>LoginPage.tsx</code>, and <code>RentalSystemPage.tsx</code>.</td></tr>
+        <tr><td><code>frontend/src/services/api.ts</code></td><td>REST client, Demo Sync fallback, GPS city shops, and non-blocking email alerts.</td></tr>
+        <tr><td><code>frontend/public/images/fleet/</code></td><td>18 local real photographs for motorcycles, scooties, and cycles.</td></tr>
+      </tbody>
+    </table>
+    <span class="pg-num">12</span>
+  </section>
+
+  <!-- 13. CONCLUSION -->
+  <section class="page">
+    <div class="report-header">
+      <div class="report-header-title">ApexRide Bike Rental System</div>
+      <div class="report-header-line-thin"></div>
+      <div class="report-header-line-thick"></div>
+    </div>
+    <h1 class="sec-title">13. Conclusion</h1>
+    <p>
+      The <strong>ApexRide — Full-Stack Bike Rental System</strong> successfully fulfills the objectives of the CSE
+      Skill Development Project at <strong>DLithe Consultancy Services Pvt. Ltd.</strong> under the supervision of
+      <strong>Ms Anushka Kalal</strong>. By combining a modern, visually striking React + TypeScript + Tailwind CSS
+      frontend with a structured <strong>Java Spring Boot</strong> backend and <strong>MySQL 8</strong> relational
+      database, the project demonstrates end-to-end full-stack software engineering.
+    </p>
+    <p>
+      Key real-world requirements were thoughtfully addressed throughout development: an engaging landing page
+      featuring real geared motorcycle imagery, comprehensive support for motorcycles, popular Indian scooties, and
+      cycles with authentic photos, browser-based GPS location discovery for local shops, mandatory document upload
+      during rider registration, clean zero-dummy-data ride tracking, fleet administration analytics, and automated
+      owner email notifications.
+    </p>
+    <p>
+      Building this project strengthened practical skills in relational database design, RESTful API development,
+      responsive UI/UX engineering, geolocation integration, asynchronous frontend state management, and agile
+      iterative problem solving — providing a solid foundation for future production enhancements such as live UPI
+      payment gateways, cloud document storage, and mobile applications.
+    </p>
+    <span class="pg-num">13</span>
+  </section>
+
+</body>
+</html>
