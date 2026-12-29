@@ -67,7 +67,7 @@ const CATEGORIES: Array<BikeCategory | "ALL"> = [
   "ALL",
   "ADVENTURE",
   "CRUISER",
-  "NAKED",
+  "STREET",
   "SPORT",
   "TOURING",
   "SCOOTY",
@@ -195,7 +195,7 @@ export function RentalSystemPage({
     const imageMap: Record<BikeCategory, string> = {
       SPORT: "/images/moto-sport.jpg",
       CRUISER: "/images/moto-cruiser.jpg",
-      NAKED: "/images/moto-naked.jpg",
+      STREET: "/images/moto-naked.jpg",
       ADVENTURE: "/images/moto-adventure.jpg",
       TOURING: "/images/moto-adventure.jpg",
       SCOOTY: "/images/moto-scooty.jpg",
@@ -1052,7 +1052,7 @@ export function RentalSystemPage({
             >
               <option value="ADVENTURE">ADVENTURE</option>
               <option value="CRUISER">CRUISER</option>
-              <option value="NAKED">NAKED</option>
+              <option value="STREET">STREET</option>
               <option value="SPORT">SPORT</option>
               <option value="TOURING">TOURING</option>
               <option value="SCOOTY">SCOOTY</option>

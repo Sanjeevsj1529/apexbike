@@ -1,7 +1,7 @@
 export type BikeCategory =
   | "SPORT"
   | "CRUISER"
-  | "NAKED"
+  | "STREET"
   | "ADVENTURE"
   | "TOURING"
   | "SCOOTY"
