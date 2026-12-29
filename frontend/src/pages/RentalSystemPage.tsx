@@ -5,7 +5,6 @@ import {
   ArrowRight,
   Bell,
   CheckCircle2,
-  Database,
   FileText,
   LogOut,
   Mail,
@@ -80,7 +79,7 @@ export function RentalSystemPage({
   rentals,
   notifications,
   summary,
-  backendMode,
+  backendMode: _backendMode,
   user,
   initialCategory = "ALL",
   initialStationId = "ALL",
@@ -303,16 +302,6 @@ export function RentalSystemPage({
           </nav>
 
           <div className="flex items-center gap-2.5">
-            <span
-              className={`hidden sm:inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-semibold ${
-                backendMode === "MYSQL_LIVE"
-                  ? "border-emerald-400/30 bg-emerald-500/10 text-emerald-300"
-                  : "border-cyan-400/30 bg-cyan-950/50 text-cyan-300"
-              }`}
-            >
-              <Database className="h-3 w-3" />
-              {backendMode === "MYSQL_LIVE" ? "Java + MySQL Live" : "Demo Sync Mode"}
-            </span>
             {user ? (
               <button
                 type="button"
