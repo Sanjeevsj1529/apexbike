@@ -101,12 +101,12 @@ export function RentalSystemPage({
   const [stationFilter, setStationFilter] = useState<number | "ALL">(initialStationId);
   const [availableOnly, setAvailableOnly] = useState(false);
 
-  // Booking Modal State
+  // Booking Modal State (empty by default with instructional placeholders)
   const [bookingBike, setBookingBike] = useState<Bike | null>(null);
-  const [riderName, setRiderName] = useState(user?.fullName ?? "");
-  const [riderEmail, setRiderEmail] = useState(user?.email ?? "");
-  const [riderPhone, setRiderPhone] = useState(user?.phone ?? "");
-  const [licenseNumber, setLicenseNumber] = useState(user?.licenseNumber ?? "");
+  const [riderName, setRiderName] = useState("");
+  const [riderEmail, setRiderEmail] = useState("");
+  const [riderPhone, setRiderPhone] = useState("");
+  const [licenseNumber, setLicenseNumber] = useState("");
   const [pricingMode, setPricingMode] = useState<PricingMode>("DAILY");
   const [durationUnits, setDurationUnits] = useState(2);
   const [helmetAddon, setHelmetAddon] = useState(true);
@@ -836,22 +836,22 @@ export function RentalSystemPage({
             <div className="grid gap-3 sm:grid-cols-2">
               <div>
                 <label className="text-xs font-bold text-slate-600">Rider Name</label>
-                <Input required value={riderName} onChange={(e) => setRiderName(e.target.value)} className="mt-1" />
+                <Input required value={riderName} onChange={(e) => setRiderName(e.target.value)} placeholder="Enter your full name" className="mt-1" />
               </div>
               <div>
                 <label className="text-xs font-bold text-slate-600">Driving License #</label>
-                <Input required value={licenseNumber} onChange={(e) => setLicenseNumber(e.target.value)} className="mt-1 font-mono" />
+                <Input required value={licenseNumber} onChange={(e) => setLicenseNumber(e.target.value)} placeholder="Enter your DL number" className="mt-1 font-mono" />
               </div>
             </div>
 
             <div className="grid gap-3 sm:grid-cols-2">
               <div>
                 <label className="text-xs font-bold text-slate-600">Email</label>
-                <Input type="email" required value={riderEmail} onChange={(e) => setRiderEmail(e.target.value)} className="mt-1" />
+                <Input type="email" required value={riderEmail} onChange={(e) => setRiderEmail(e.target.value)} placeholder="Enter your email address" className="mt-1" />
               </div>
               <div>
                 <label className="text-xs font-bold text-slate-600">Phone</label>
-                <Input required value={riderPhone} onChange={(e) => setRiderPhone(e.target.value)} className="mt-1" />
+                <Input required value={riderPhone} onChange={(e) => setRiderPhone(e.target.value)} placeholder="Enter your phone number" className="mt-1" />
               </div>
             </div>
 
